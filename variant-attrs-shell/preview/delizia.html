@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BEES Force — product card · Delizia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="product-card.css?v=16" />
+</head>
+<body data-preview-page="delizia">
+  <div class="preview-app">
+    <header class="preview-header">
+      <div class="preview-header__top">
+        <div class="preview-header__text">
+          <h1 class="preview-title" data-i18n="deliziaTitle">Delizia — product list</h1>
+          <p class="preview-subtitle" data-i18n="deliziaSubtitle"></p>
+          <p class="preview-hint">
+            <a href="index.html" data-i18n="linkOkajima">← Okajima portfolio</a>
+            <span data-i18n="deliziaHint"></span>
+          </p>
+        </div>
+        <div class="lang-switch" id="lang-switch" role="group" data-i18n-aria="langSwitchLabel">
+          <span class="lang-switch__label" data-i18n="langSwitchLabel">Preview language</span>
+          <button type="button" class="lang-switch__btn" data-lang="pt" aria-pressed="false">PT</button>
+          <button type="button" class="lang-switch__btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </header>
+    <main class="preview-main">
+      <aside class="a11y-font-panel" aria-labelledby="a11y-font-title">
+        <h2 id="a11y-font-title" data-i18n="a11yFontTitle">Tamanho de fonte (simulação do celular)</h2>
+        <p class="a11y-font-panel__hint" data-i18n="a11yFontHint"></p>
+        <div class="a11y-font-panel__control">
+          <div class="a11y-font-panel__row">
+            <span data-i18n="a11yFontLabel">Escala de texto</span>
+            <output class="a11y-font-panel__value" id="a11y-font-value" for="a11y-font-range">100%</output>
+          </div>
+          <div class="a11y-font-panel__slider-row">
+            <button type="button" class="a11y-font-panel__step" id="a11y-font-dec" data-i18n-aria="a11yFontDecrease" aria-label="Diminuir">−</button>
+            <input type="range" id="a11y-font-range" name="a11y-font-scale" value="1" data-i18n-aria="a11yFontSlider" />
+            <button type="button" class="a11y-font-panel__step" id="a11y-font-inc" data-i18n-aria="a11yFontIncrease" aria-label="Aumentar">+</button>
+          </div>
+          <div class="a11y-font-panel__ticks" aria-hidden="true">
+            <span data-i18n="a11yFontSmall">Pequeno</span>
+            <span data-i18n="a11yFontDefault">Padrão</span>
+            <span data-i18n="a11yFontLarge">Grande</span>
+          </div>
+          <button type="button" class="a11y-font-panel__reset" id="a11y-font-reset" data-i18n="a11yFontReset">Voltar para 100%</button>
+        </div>
+      </aside>
+
+      <div class="phone" role="region" data-i18n-aria="mobileFrame">
+        <div class="phone__status" id="phone-status">Delizia · product list</div>
+        <div class="phone__toolbar" id="phone-toolbar">
+          <label class="search-field">
+            <span class="visually-hidden" data-i18n="searchProducts">Search products</span>
+            <input type="search" id="product-search" data-i18n-placeholder="searchPlaceholderOkajima" placeholder="Search name, EAN, brand…" autocomplete="off" />
+          </label>
+          <p class="toolbar-meta" id="toolbar-meta"></p>
+        </div>
+        <div class="phone__scroll" id="phone-scroll"></div>
+      </div>
+    </main>
+  </div>
+  <template id="tpl-product-card">
+    <article class="product-card">
+      <div class="product-card__id">
+        <div class="product-card__image" aria-hidden="true">
+          <img src="icons/icon-package.svg" alt="" width="28" height="28" class="product-card__photo product-card__photo--placeholder" decoding="async" />
+        </div>
+        <div class="product-card__id-text">
+          <h2 class="product-card__name"></h2>
+          <p class="product-card__codes"></p>
+          <p class="product-card__seller">
+            <img src="icons/icon-building.svg" alt="" width="16" height="16" class="icon-building" decoding="async" />
+            <span class="seller-prefix">Sold by</span> <strong class="seller-name"></strong>
+          </p>
+        </div>
+      </div>
+      <div class="product-card__variants" hidden></div>
+      <div class="product-card__attrs"></div>
+      <div class="product-card__deals" hidden></div>
+      <div class="product-card__buy">
+        <div class="product-card__price">
+          <span class="price-total"></span>
+          <span class="price-unit"></span>
+        </div>
+        <div class="quantifier" role="group" data-i18n-aria="quantity">
+          <button type="button" class="quantifier__btn" data-action="minus" data-i18n-aria="decrease" aria-label="Decrease">
+            <span class="quantifier__icon-wrap" aria-hidden="true"></span>
+          </button>
+          <span class="quantifier__value">0</span>
+          <button type="button" class="quantifier__btn" data-action="plus" data-i18n-aria="increase" aria-label="Increase">
+            <span class="quantifier__icon-wrap" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div class="product-card__footer">
+        <span class="chip chip--muted last-purchase"></span>
+        <span class="stock"><span class="stock-prefix">Stock:</span> <strong class="stock-value"></strong></span>
+      </div>
+    </article>
+  </template>
+  <script src="product-card-i18n.js?v=7"></script>
+  <script src="product-card-a11y-font.js?v=1"></script>
+  <script src="product-card-icons.js?v=3"></script>
+  <script src="product-card-attributes.js?v=3"></script>
+  <script src="product-card-deals.js?v=4"></script>
+  <script src="product-card-variant-select.js?v=1"></script>
+  <script src="product-card-3tpm.js?v=2"></script>
+  <script src="product-card-identifiers.js?v=1"></script>
+  <script src="product-card-image-lightbox.js?v=1"></script>
+  <script src="product-card-shared.js?v=16"></script>
+  <script src="delizia.js?v=1"></script>
+</body>
+</html>

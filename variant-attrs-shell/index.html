@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="variantShellTitle">BEES Force — product card · Partner shell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      const base = location.protocol === "file:" ? "../preview/" : "preview/";
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = base + "product-card.css?v=18";
+      document.head.appendChild(link);
+    })();
+  </script>
+  <link rel="stylesheet" href="variant-shell-plp.css?v=1" />
+  <link rel="stylesheet" href="variant-shell-top-nav.css?v=1" />
+  <link rel="stylesheet" href="preview/force-portfolio-tasks.css?v=6" />
+</head>
+<body data-preview-page="variant-shell">
+  <div class="preview-app">
+    <header class="preview-header">
+      <div class="preview-header__top">
+        <div class="preview-header__text">
+          <h1 class="preview-title" data-i18n="variantShellTitle">Force — product card preview</h1>
+          <p class="preview-subtitle" data-i18n="variantShellSubtitle"></p>
+          <p class="preview-subtitle preview-subtitle--partner"><span data-i18n="partnerActiveLabel">Active partner:</span> <strong data-partner-active-label>—</strong></p>
+        </div>
+        <div class="partner-select-wrap">
+          <label class="partner-select__label" for="partner-select" data-i18n="partnerSelectLabel">Partner catalog</label>
+          <select id="partner-select" class="partner-select" name="partner"></select>
+        </div>
+        <div class="lang-switch" id="lang-switch" role="group" data-i18n-aria="langSwitchLabel">
+          <span class="lang-switch__label" data-i18n="langSwitchLabel">Preview language</span>
+          <button type="button" class="lang-switch__btn" data-lang="pt" aria-pressed="false">PT</button>
+          <button type="button" class="lang-switch__btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </header>
+    <main class="preview-main">
+      <aside class="a11y-font-panel" aria-labelledby="a11y-font-title">
+        <h2 id="a11y-font-title" data-i18n="a11yFontTitle">Tamanho de fonte (simulação do celular)</h2>
+        <p class="a11y-font-panel__hint" data-i18n="a11yFontHint"></p>
+        <div class="a11y-font-panel__control">
+          <div class="a11y-font-panel__row">
+            <span data-i18n="a11yFontLabel">Escala de texto</span>
+            <output class="a11y-font-panel__value" id="a11y-font-value" for="a11y-font-range">100%</output>
+          </div>
+          <div class="a11y-font-panel__slider-row">
+            <button type="button" class="a11y-font-panel__step" id="a11y-font-dec" data-i18n-aria="a11yFontDecrease" aria-label="Diminuir">−</button>
+            <input type="range" id="a11y-font-range" name="a11y-font-scale" value="1" data-i18n-aria="a11yFontSlider" />
+            <button type="button" class="a11y-font-panel__step" id="a11y-font-inc" data-i18n-aria="a11yFontIncrease" aria-label="Aumentar">+</button>
+          </div>
+          <div class="a11y-font-panel__ticks" aria-hidden="true">
+            <span data-i18n="a11yFontSmall">Pequeno</span>
+            <span data-i18n="a11yFontDefault">Padrão</span>
+            <span data-i18n="a11yFontLarge">Grande</span>
+          </div>
+          <button type="button" class="a11y-font-panel__reset" id="a11y-font-reset" data-i18n="a11yFontReset">Voltar para 100%</button>
+        </div>
+      </aside>
+
+      <div class="phone phone--force-catalog phone--view-tasks" role="region" data-i18n-aria="mobileFrame" data-force-view="tasks">
+        <header class="force-top-nav" id="force-top-nav">
+          <div class="force-top-nav__status" aria-hidden="true">
+            <span>9:30</span>
+            <span class="force-top-nav__status-icons" aria-hidden="true">▮▮▮ WiFi</span>
+          </div>
+          <div class="force-top-nav__main">
+            <div class="force-top-nav__row">
+              <button type="button" class="force-top-nav__back" aria-label="Voltar">
+                <img src="assets/top-nav/icon-back.svg" alt="" width="24" height="24" decoding="async" />
+              </button>
+              <div class="force-top-nav__client">
+                <div class="force-top-nav__title-row">
+                  <h1 class="force-top-nav__title" data-vn-i18n="storeName">Partner catalog</h1>
+                  <span class="force-top-nav__dropdown" aria-hidden="true">
+                    <img src="assets/top-nav/icon-dropdown.svg" alt="" width="16" height="16" decoding="async" />
+                  </span>
+                </div>
+                <p class="force-top-nav__legal" data-vn-i18n="storeLegal">PARTNER DISTRIBUTOR</p>
+                <p class="force-top-nav__visit-id" data-vn-i18n="storeVisitId">Visit ID · shell</p>
+              </div>
+              <div class="force-top-nav__actions">
+                <div class="force-top-nav__cart" aria-hidden="true">
+                  <img src="assets/top-nav/icon-truck.svg" alt="" width="16" height="16" decoding="async" />
+                </div>
+                <span class="force-top-nav__badge">4</span>
+              </div>
+            </div>
+            <label class="force-search">
+              <span class="visually-hidden" data-vn-i18n="searchProducts">Search products</span>
+              <input
+                class="force-search__input"
+                type="search"
+                id="product-search"
+                name="product-search"
+                placeholder="Buscar produtos"
+                autocomplete="off"
+                enterkeyhint="search"
+              />
+              <button type="button" class="force-search__submit" id="search-submit" aria-label="Buscar">
+                <img src="assets/top-nav/icon-search.svg" alt="" width="20" height="20" decoding="async" />
+              </button>
+            </label>
+          </div>
+        </header>
+        <div class="phone__plp-chrome" id="phone-toolbar" hidden>
+          <div class="plp-categories" id="plp-categories" aria-label="Categorias de produtos"></div>
+          <div class="plp-title-row" id="plp-title-row">
+            <button type="button" class="plp-title-row__back" id="plp-back" aria-label="Voltar para todos os produtos">
+              <img src="assets/top-nav/icon-chevron-left.svg" alt="" width="24" height="24" decoding="async" />
+            </button>
+            <h2 class="plp-title" id="plp-title"></h2>
+          </div>
+          <div class="plp-filters" id="plp-filters">
+            <h2 class="plp-filters__title" data-vn-i18n="productsHeading">Products</h2>
+            <button type="button" class="plp-filters__btn" disabled aria-disabled="true">
+              <span class="plp-filters__btn-icon" aria-hidden="true">☰</span>
+              <span data-vn-i18n="filter">Filter</span>
+            </button>
+          </div>
+          <p class="toolbar-meta" id="toolbar-meta"></p>
+        </div>
+        <div class="phone__scroll" id="phone-scroll">
+          <p class="list-disclaimer" id="shell-boot-hint" data-i18n="shellBootLoading">Carregando preview…</p>
+        </div>
+        <div class="category-tray" id="category-tray" hidden role="dialog" aria-modal="true" aria-labelledby="category-tray-title" aria-hidden="true">
+          <div class="category-tray__dimmer" data-action="close-tray"></div>
+          <div class="category-tray__sheet">
+            <header class="category-tray__header">
+              <h2 id="category-tray-title" class="category-tray__title" data-vn-i18n="trayTitle">Product categories</h2>
+              <button type="button" class="category-tray__close" id="category-tray-close" aria-label="Fechar">
+                <img src="assets/top-nav/icon-close.svg" alt="" width="24" height="24" decoding="async" />
+              </button>
+            </header>
+            <ul class="category-tray__list"></ul>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <template id="tpl-product-card">
+    <article class="product-card">
+      <div class="product-card__id">
+        <div class="product-card__image" aria-hidden="true">
+          <img src="icons/icon-package.svg" alt="" width="28" height="28" class="product-card__photo product-card__photo--placeholder" decoding="async" />
+        </div>
+        <div class="product-card__id-text">
+          <h2 class="product-card__name"></h2>
+          <p class="product-card__codes"></p>
+          <p class="product-card__seller">
+            <img src="icons/icon-building.svg" alt="" width="16" height="16" class="icon-building" decoding="async" />
+            <span class="seller-prefix">Vendido por</span> <strong class="seller-name"></strong>
+          </p>
+        </div>
+      </div>
+      <div class="product-card__variants" hidden></div>
+      <div class="product-card__attrs" hidden></div>
+      <div class="product-card__deals" hidden></div>
+      <div class="product-card__buy">
+        <div class="product-card__price">
+          <span class="price-total"></span>
+          <span class="price-unit"></span>
+        </div>
+        <div class="quantifier" role="group" data-i18n-aria="quantity">
+          <button type="button" class="quantifier__btn" data-action="minus" data-i18n-aria="decrease" aria-label="Decrease">
+            <span class="quantifier__icon-wrap" aria-hidden="true"></span>
+          </button>
+          <span class="quantifier__value">0</span>
+          <button type="button" class="quantifier__btn" data-action="plus" data-i18n-aria="increase" aria-label="Increase">
+            <span class="quantifier__icon-wrap" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div class="product-card__footer">
+        <span class="chip chip--muted last-purchase"></span>
+        <span class="stock"><span class="stock-prefix">Estoque:</span> <strong class="stock-value"></strong></span>
+      </div>
+    </article>
+  </template>
+  <script src="variant-shell-loader.js?v=1"></script>
+</body>
+</html>
