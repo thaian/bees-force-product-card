@@ -173,7 +173,7 @@
       row.className = "study-task__row";
       row.innerHTML = `
         <strong class="study-task__name">${escapeHtml(product.name)}</strong>
-        <span class="study-task__meta">SKU ${escapeHtml(product.sku)} · EAN ${escapeHtml(product.ean)} · Quantidade: ${product.quantity} caixas</span>
+        <span class="study-task__meta">SKU ${escapeHtml(product.sku)} · EAN ${escapeHtml(product.ean)} · Mínimo: ${product.quantity} caixas</span>
       `;
       stepTask.append(row);
     });
@@ -224,8 +224,10 @@
     const totalQuantity = actual.reduce((total, item) => total + Number(item.quantity || 0), 0);
     const valid =
       actual.length === expected.size &&
-      totalQuantity === 10 &&
-      actual.every((item) => expected.get(String(item.sku)) === Number(item.quantity));
+      actual.every((item) => {
+        const minimumQuantity = expected.get(String(item.sku));
+        return minimumQuantity != null && Number(item.quantity) >= Number(minimumQuantity);
+      });
     return {
       valid,
       status: valid ? "passed" : "failed",
