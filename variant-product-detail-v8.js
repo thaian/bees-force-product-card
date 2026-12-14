@@ -3,7 +3,8 @@
  * The card remains the entry point; this page owns the selected product state.
  */
 const VariantProductDetailV8 = (() => {
-  const V8_ASSET_ROOT = "../pdp-assets/";
+  const V8_SCRIPT_URL = document.currentScript?.src || location.href;
+  const V8_ASSET_ROOT = new URL("pdp-assets/", V8_SCRIPT_URL).href;
   const studyEnabled = new URLSearchParams(location.search).get("study") === "1";
   let detailNode = null;
   let activeCard = null;
