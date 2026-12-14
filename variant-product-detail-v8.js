@@ -631,8 +631,7 @@ const VariantProductDetailV8 = (() => {
   function syncListQuantity() {
     if (!activeCard) return;
     rememberCardQuantity(activeCard, state.quantity);
-    const value = activeCardNode?.querySelector(".quantifier__value");
-    if (value) value.textContent = String(state.quantity);
+    setCardNodeQuantity(activeCardNode, state.quantity);
     syncCartIndicator();
   }
 
