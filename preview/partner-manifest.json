@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "partners": [
+    {
+      "id": "__none__",
+      "label": "Nenhum (sem catálogo)",
+      "labelEn": "None (no catalog)",
+      "flow": "ped",
+      "enabled": true,
+      "attributeProfile": "variant-level",
+      "catalog": {
+        "csv": "data/partners/none/portfolio-produtos.csv",
+        "rowFilter": "altaVariant"
+      },
+      "pedTasksScript": "variant-attrs-shell/variant-shell-portfolio-tasks-data.js",
+      "chrome": {
+        "storeNamePt": "Catálogo parceiro",
+        "storeNameEn": "Partner catalog",
+        "storeLegalPt": "DISTRIBUIDOR PARCEIRO",
+        "storeLegalEn": "PARTNER DISTRIBUTOR",
+        "storeVisitIdPt": "ID da visita · shell (sem dados)",
+        "storeVisitIdEn": "Visit ID · shell (no data)",
+        "statusKey": "variantShellStatus",
+        "disclaimerKey": "disclaimerVariantShell",
+        "toolbarShowcaseKey": "toolbarShowcaseVariantShell",
+        "defaultSeller": "Partner distributor"
+      }
+    },
+    {
+      "id": "donizete",
+      "label": "Donizete",
+      "labelEn": "Donizete",
+      "flow": "ped",
+      "enabled": true,
+      "attributeProfile": "variant-level",
+      "catalog": {
+        "csv": "data/partners/donizete/portfolio-produtos.csv",
+        "embed": "data/partners/donizete/catalog-embed.js",
+        "embedGlobal": "DONIZETE_CATALOG_EMBED",
+        "rowFilter": "altaVariant"
+      },
+      "pedTasksScript": "donizete-variant-attrs/donizete-portfolio-tasks-data.js",
+      "chrome": {
+        "storeNamePt": "Catálogo Donizete",
+        "storeNameEn": "Donizete catalog",
+        "storeLegalPt": "DONIZETE DISTRIBUIDORA",
+        "storeLegalEn": "DONIZETE DISTRIBUIDORA",
+        "storeVisitIdPt": "ID da visita · atributos por variante (taxonomia alta)",
+        "storeVisitIdEn": "Visit ID · variant attributes (taxonomy alta)",
+        "statusKey": "donizeteVariantStatus",
+        "disclaimerKey": "disclaimerDonizeteVariant",
+        "toolbarShowcaseKey": "toolbarShowcaseDonizete",
+        "defaultSeller": "Donizete Distribuidora"
+      }
+    },
+    {
+      "id": "gama",
+      "label": "Distribuidora Gama",
+      "labelEn": "Distribuidora Gama",
+      "flow": "ped",
+      "enabled": true,
+      "attributeProfile": "variant-level",
+      "catalog": {
+        "csv": "data/partners/gama/portfolio-produtos.csv",
+        "embed": "data/partners/gama/catalog-embed.js",
+        "embedGlobal": "GAMA_CATALOG_EMBED",
+        "rowFilter": "altaVariant"
+      },
+      "pedTasksScript": "gama-variant-attrs/gama-portfolio-tasks-data.js",
+      "chrome": {
+        "storeNamePt": "Catálogo Gama",
+        "storeNameEn": "Distribuidora Gama catalog",
+        "storeLegalPt": "DISTRIBUIDORA GAMA",
+        "storeLegalEn": "DISTRIBUIDORA GAMA",
+        "storeVisitIdPt": "ID da visita · atributos por variante (taxonomia alta)",
+        "storeVisitIdEn": "Visit ID · variant attributes (taxonomy alta)",
+        "statusKey": "gamaVariantStatus",
+        "disclaimerKey": "disclaimerGamaVariant",
+        "toolbarShowcaseKey": "toolbarShowcaseGama",
+        "defaultSeller": "Distribuidora Gama"
+      }
+    },
+    {
+      "id": "vilanova",
+      "label": "Vila Nova Atacado",
+      "labelEn": "Vila Nova Atacado",
+      "flow": "ped",
+      "enabled": true,
+      "attributeProfile": "variant-level",
+      "catalog": {
+        "csv": "data/partners/vilanova/portfolio-produtos.csv",
+        "rowFilter": "variantRowAlta"
+      },
+      "pedTasksScript": "vila-nova-variant-attrs/vilanova-portfolio-tasks-data.js",
+      "chrome": {
+        "storeNamePt": "Catálogo Vila Nova",
+        "storeNameEn": "Vila Nova catalog",
+        "storeLegalPt": "VILA NOVA ATACADO",
+        "storeLegalEn": "VILA NOVA ATACADO",
+        "storeVisitIdPt": "ID da visita · atributos editáveis",
+        "storeVisitIdEn": "Visit ID · editable variant attrs",
+        "statusKey": "vilanovaVariantStatus",
+        "disclaimerKey": "disclaimerVilanovaVariant",
+        "toolbarShowcaseKey": "toolbarShowcaseVilanova",
+        "defaultSeller": "Vila Nova Atacado"
+      }
+    },
+    {
+      "id": "okajima",
+      "label": "Okajima",
+      "labelEn": "Okajima",
+      "flow": "showcase",
+      "enabled": true,
+      "attributeProfile": "catalog-class",
+      "catalogPartner": "okajima",
+      "catalog": {
+        "csv": "data/partners/okajima/portfolio-produtos.csv",
+        "rowFilter": "eanNomeImagem"
+      },
+      "chrome": {
+        "statusKey": "okajimaStatus",
+        "disclaimerKey": "disclaimerOkajima",
+        "toolbarShowcaseKey": "toolbarShowcaseOkajima",
+        "defaultSeller": "Okajima"
+      }
+    },
+    {
+      "id": "nestle",
+      "label": "Nestlé Filipinas",
+      "labelEn": "Nestlé Philippines",
+      "flow": "showcase",
+      "enabled": true,
+      "attributeProfile": "catalog-class",
+      "catalogPartner": "nestle",
+      "catalog": {
+        "csv": "data/partners/nestle/portfolio-produtos.csv",
+        "rowFilter": "eanNomeImagem"
+      },
+      "chrome": {
+        "statusKey": "nestleStatus",
+        "disclaimerKey": "disclaimerNestle",
+        "toolbarShowcaseKey": "toolbarShowcaseNestle",
+        "defaultSeller": "NESTLE"
+      }
+    },
+    {
+      "id": "delizia",
+      "label": "Delizia",
+      "labelEn": "Delizia",
+      "flow": "showcase",
+      "enabled": true,
+      "attributeProfile": "catalog-class",
+      "catalogPartner": "delizia",
+      "catalog": {
+        "csv": "data/partners/delizia/portfolio-produtos.csv",
+        "rowFilter": "eanNomeImagem"
+      },
+      "chrome": {
+        "statusKey": "deliziaStatus",
+        "disclaimerKey": "disclaimerDelizia",
+        "toolbarShowcaseKey": "toolbarShowcaseDelizia",
+        "defaultSeller": "DELIZIA"
+      }
+    },
+    {
+      "id": "haleon",
+      "label": "Haleon",
+      "labelEn": "Haleon",
+      "flow": "showcase",
+      "enabled": true,
+      "attributeProfile": "catalog-class",
+      "catalogPartner": "haleon",
+      "catalog": {
+        "csv": "data/partners/haleon/portfolio-produtos.csv",
+        "rowFilter": "eanNomeImagem"
+      },
+      "chrome": {
+        "statusKey": "haleonStatus",
+        "disclaimerKey": "disclaimerHaleon",
+        "toolbarShowcaseKey": "toolbarShowcaseHaleon",
+        "defaultSeller": "HALEON"
+      }
+    },
+    {
+      "id": "lwc",
+      "label": "LWC",
+      "labelEn": "LWC",
+      "flow": "showcase",
+      "enabled": true,
+      "attributeProfile": "catalog-class",
+      "catalogPartner": "lwc",
+      "catalog": {
+        "csv": "data/partners/lwc/portfolio-produtos.csv",
+        "rowFilter": "eanNomeImagem"
+      },
+      "chrome": {
+        "statusKey": "lwcStatus",
+        "disclaimerKey": "disclaimerLwc",
+        "toolbarShowcaseKey": "toolbarShowcaseLwc",
+        "defaultSeller": "LWC"
+      }
+    },
+    {
+      "id": "standard",
+      "label": "Figma sample",
+      "labelEn": "Figma sample",
+      "flow": "labs",
+      "labsKind": "standard",
+      "enabled": true
+    },
+    {
+      "id": "variant",
+      "label": "Variant selector",
+      "labelEn": "Variant selector",
+      "flow": "labs",
+      "labsKind": "variant",
+      "enabled": true
+    },
+    {
+      "id": "promo",
+      "label": "Promotion",
+      "labelEn": "Promotion",
+      "flow": "labs",
+      "labsKind": "promo",
+      "enabled": true
+    }
+  ]
+}

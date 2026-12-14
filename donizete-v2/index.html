@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BEES Force — Donizete product card v2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../preview/product-card.css?v=28" />
+  <link rel="stylesheet" href="variant-shell-plp.css?v=1" />
+  <link rel="stylesheet" href="variant-shell-top-nav.css?v=2" />
+  <link rel="stylesheet" href="../preview/force-portfolio-tasks.css?v=6" />
+  <link rel="stylesheet" href="../variant-module.css?v=4" />
+</head>
+<body data-preview-page="variant-module" data-card-layout="compact">
+  <div class="preview-app"><main class="preview-main">
+      <div class="phone phone--force-catalog phone--view-tasks variant-module__phone" role="region" data-i18n-aria="mobileFrame" data-force-view="tasks">
+        <header class="force-top-nav" id="force-top-nav">
+          <div class="force-top-nav__status" aria-hidden="true">
+            <span>9:30</span>
+            <span class="force-top-nav__status-icons" aria-hidden="true">▮▮▮ WiFi</span>
+          </div>
+          <div class="force-top-nav__main">
+            <div class="force-top-nav__row">
+              <button type="button" class="force-top-nav__back" aria-label="Voltar">
+                <img src="assets/top-nav/icon-back.svg" alt="" width="24" height="24" decoding="async" />
+              </button>
+              <div class="force-top-nav__client">
+                <div class="force-top-nav__title-row">
+                  <h1 class="force-top-nav__title" data-vn-i18n="storeName">Partner catalog</h1>
+                  <span class="force-top-nav__dropdown" aria-hidden="true">
+                    <img src="assets/top-nav/icon-dropdown.svg" alt="" width="16" height="16" decoding="async" />
+                  </span>
+                </div>
+                <p class="force-top-nav__legal" data-vn-i18n="storeLegal">PARTNER DISTRIBUTOR</p>
+                <p class="force-top-nav__visit-id" data-vn-i18n="storeVisitId">Visit ID · shell</p>
+              </div>
+              <div class="force-top-nav__actions">
+                <button type="button" class="force-top-nav__cart" aria-label="Open your truck with 4 items">
+                  <img src="assets/top-nav/icon-truck.svg" alt="" width="16" height="16" decoding="async" />
+                  <span class="force-top-nav__badge" aria-hidden="true">4</span>
+                </button>
+              </div>
+            </div>
+            <label class="force-search" for="product-search">
+              <span class="visually-hidden" data-vn-i18n="searchProducts">Buscar produtos</span>
+              <input
+                class="force-search__input"
+                type="search"
+                id="product-search"
+                name="product-search"
+                placeholder="Buscar produtos"
+                autocomplete="off"
+                enterkeyhint="search"
+              />
+              <button type="button" class="force-search__submit" id="search-submit" aria-label="Buscar">
+                <img src="assets/top-nav/icon-search.svg" alt="" width="20" height="20" decoding="async" />
+              </button>
+            </label>
+          </div>
+        </header>
+        <div class="phone__scroll" id="phone-scroll">
+          <div class="phone__plp-scroll-head" id="phone-plp-scroll-head">
+            <div class="phone__plp-chrome" id="phone-toolbar" hidden>
+              <div class="plp-categories" id="plp-categories" aria-label="Categorias de produtos"></div>
+              <div class="plp-title-row" id="plp-title-row">
+                <button type="button" class="plp-title-row__back" id="plp-back" aria-label="Voltar para todos os produtos">
+                  <img src="assets/top-nav/icon-chevron-left.svg" alt="" width="24" height="24" decoding="async" />
+                </button>
+                <h2 class="plp-title" id="plp-title"></h2>
+              </div>
+              <div class="plp-filters" id="plp-filters">
+                <h2 class="plp-filters__title" data-vn-i18n="productsHeading">Products</h2>
+                <button type="button" class="plp-filters__btn" disabled aria-disabled="true">
+                  <span class="plp-filters__btn-icon" aria-hidden="true">☰</span>
+                  <span data-vn-i18n="filter">Filter</span>
+                </button>
+              </div>
+              <p class="toolbar-meta" id="toolbar-meta"></p>
+            </div>
+          </div>
+          <div class="phone__scroll-main" id="phone-scroll-main">
+            <div id="catalog-list-root" class="phone__catalog-list"></div>
+            <p class="list-disclaimer" id="shell-boot-hint" data-i18n="shellBootLoading">Carregando preview…</p>
+          </div>
+        </div>
+        <div class="category-tray" id="category-tray" hidden role="dialog" aria-modal="true" aria-labelledby="category-tray-title">
+          <button type="button" class="category-tray__dimmer" data-action="close-tray" aria-label="Fechar categorias"></button>
+          <div class="category-tray__sheet">
+            <header class="category-tray__header">
+              <h2 id="category-tray-title" class="category-tray__title" data-vn-i18n="trayTitle">Product categories</h2>
+              <button type="button" class="category-tray__close" id="category-tray-close" aria-label="Fechar">
+                <img src="assets/top-nav/icon-close.svg" alt="" width="24" height="24" decoding="async" />
+              </button>
+            </header>
+            <ul class="category-tray__list"></ul>
+          </div>
+        </div>
+      </div>
+  </main></div>
+  <template id="tpl-product-card">
+    <article class="product-card">
+      <div class="product-card__id">
+        <div class="product-card__image" aria-hidden="true">
+          <img src="icons/icon-package.svg" alt="" width="28" height="28" class="product-card__photo product-card__photo--placeholder" decoding="async" />
+        </div>
+        <div class="product-card__id-text">
+          <h2 class="product-card__name"></h2>
+          <p class="product-card__codes"></p>
+          <p class="product-card__logistics" hidden>
+            <span class="logistics-container"></span>
+            <span class="logistics-sep" aria-hidden="true"> • </span>
+            <span class="logistics-seller-label">Seller</span>
+            <span class="logistics-seller-name"></span>
+          </p>
+          <p class="product-card__seller">
+            <img src="icons/icon-building.svg" alt="" width="16" height="16" class="icon-building" decoding="async" />
+            <span class="seller-prefix">Vendido por</span> <strong class="seller-name"></strong>
+          </p>
+        </div>
+      </div>
+      <div class="product-card__variants" hidden></div>
+      <div class="product-card__attrs" hidden></div>
+      <div class="product-card__deals" hidden></div>
+      <div class="product-card__buy">
+        <div class="product-card__price">
+          <span class="price-total"></span>
+          <span class="price-unit"></span>
+        </div>
+        <div class="quantifier" role="group" data-i18n-aria="quantity">
+          <button type="button" class="quantifier__btn" data-action="minus" data-i18n-aria="decrease" aria-label="Decrease quantity for this product">
+            <span class="quantifier__icon-wrap" aria-hidden="true"></span>
+          </button>
+          <span class="quantifier__value">0</span>
+          <button type="button" class="quantifier__btn" data-action="plus" data-i18n-aria="increase" aria-label="Increase quantity for this product">
+            <span class="quantifier__icon-wrap" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div class="product-card__footer">
+        <span class="chip chip--muted last-purchase"></span>
+        <span class="stock"><span class="stock-prefix">Estoque:</span> <strong class="stock-value"></strong></span>
+      </div>
+    </article>
+  </template>
+  <script>window.VARIANT_MODULE_CONFIG = { partner: "donizete", fields: {"sku": true, "ean": true, "pack": false, "seller": false, "taskBadge": false, "commercialDeals": false, "quantifier": true, "stock": false, "lastPurchase": false} };</script>
+  <script src="../variant-module-loader.js?v=4"></script>
+</body>
+</html>

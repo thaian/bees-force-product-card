@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pesquisa BEES Force · Card de produto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="study.css?v=3" />
+</head>
+<body>
+  <main class="study-shell">
+    <section class="study-intro" id="study-intro" aria-labelledby="study-title">
+      <p class="study-eyebrow">Pesquisa BEES Force</p>
+      <h1 id="study-title">Tarefa de catálogo</h1>
+      <p class="study-copy">
+        Você vai testar 4 versões do catálogo em uma ordem aleatória.
+        Em cada versão, adicione as quantidades indicadas de 3 produtos diferentes, totalizando 10 caixas.
+      </p>
+      <div class="study-task" id="study-task" hidden></div>
+      <p class="study-copy study-copy--muted">
+        Abra o carrinho quando concluir cada tarefa e selecione “Próxima Tarefa” para continuar. O tempo e as interações serão registrados.
+      </p>
+      <button class="study-primary" id="start-order" type="button" disabled>Começar Teste de Usabilidade</button>
+    </section>
+
+    <section class="study-run" id="study-run" hidden aria-labelledby="run-title">
+      <div class="study-run__header">
+        <div>
+          <p class="study-eyebrow" id="partner-label"></p>
+          <h1 id="run-title">Escolha os produtos solicitados</h1>
+        </div>
+        <p class="study-progress" id="study-progress"></p>
+      </div>
+      <p class="study-instruction">
+        Encontre os 3 produtos indicados, adicione as quantidades solicitadas, abra o carrinho e selecione “Próxima Tarefa”.
+      </p>
+      <div class="study-task study-task--run" id="study-step-task"></div>
+      <p class="study-feedback" id="study-feedback" role="status" hidden></p>
+      <iframe id="prototype-frame" title="Protótipo BEES Force" loading="eager"></iframe>
+    </section>
+
+    <section class="study-complete" id="study-complete" hidden aria-labelledby="complete-title">
+      <p class="study-eyebrow">Pesquisa concluída</p>
+      <h1 id="complete-title">Obrigado pela participação</h1>
+      <p class="study-copy">As interações foram registradas para esta sessão.</p>
+    </section>
+  </main>
+  <script src="study-config.js?v=5"></script>
+  <script src="study.js?v=4"></script>
+</body>
+</html>

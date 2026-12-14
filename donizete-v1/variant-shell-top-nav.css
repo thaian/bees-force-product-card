@@ -1,0 +1,298 @@
+/* Force catalog Top nav — Figma Search 2.2 (Catalog homepage 11809:32272) */
+
+.force-top-nav {
+  flex: 0 0 auto;
+  background: #141414;
+  border-radius: 0 0 24px 24px;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.16);
+  color: #fff;
+}
+
+.force-top-nav__status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.force-top-nav__status-icons {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 10px;
+  opacity: 0.85;
+}
+
+.force-top-nav__main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 16px 16px;
+}
+
+.force-top-nav__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+}
+
+.force-top-nav__back {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.force-top-nav__back img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  filter: brightness(0) invert(1);
+}
+
+.force-top-nav__client {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.force-top-nav__title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.force-top-nav__title {
+  margin: 0;
+  font-family: var(--font-header);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.force-top-nav__dropdown {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+}
+
+.force-top-nav__dropdown img {
+  display: block;
+  width: 16px;
+  height: 16px;
+  filter: brightness(0) invert(1);
+}
+
+.force-top-nav__legal {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.force-top-nav__visit-id {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.4;
+  color: #fff;
+}
+
+.force-top-nav__actions {
+  flex: 0 0 auto;
+  position: relative;
+}
+
+.force-top-nav__cart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #141414;
+  border-radius: 512px;
+  background: #fff;
+  cursor: default;
+}
+
+.force-top-nav__cart img {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.force-top-nav__badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 512px;
+  border: 2px solid #fff;
+  background: #006edb;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 12px;
+  text-align: center;
+}
+
+.force-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  padding: 4px 4px 4px 16px;
+  border-radius: 512px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.force-search__input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--fg-default);
+  outline: none;
+}
+
+.force-search__input::placeholder {
+  color: var(--fg-secondary);
+}
+
+.force-search__input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.force-search__submit {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 512px;
+  background: #141414;
+  cursor: pointer;
+}
+
+.force-search__submit img {
+  width: 20px;
+  height: 20px;
+  display: block;
+  filter: brightness(0) invert(1);
+}
+
+.force-search__submit:focus-visible {
+  outline: 2px solid #66b2ff;
+  outline-offset: 2px;
+}
+
+.phone__plp-scroll-head {
+  flex: 0 0 auto;
+  background: #fff;
+}
+
+.phone__plp-chrome {
+  background: #fff;
+  border-bottom: 1px solid var(--bd-secondary);
+}
+
+.phone__scroll-main {
+  flex: 0 0 auto;
+  min-height: 0;
+}
+
+.phone__catalog-list {
+  min-height: 0;
+}
+
+.phone__plp-chrome .plp-categories {
+  margin: 0;
+  padding: 16px 16px 8px;
+  border-bottom: none;
+}
+
+.phone__plp-chrome .toolbar-meta {
+  margin: 0;
+  padding: 0 16px 8px;
+}
+
+.plp-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px 12px;
+}
+
+.plp-filters__title {
+  margin: 0;
+  flex: 1;
+  font-family: var(--font-header);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.plp-filters__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid #141414;
+  border-radius: 512px;
+  background: #fff;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: default;
+  color: var(--fg-default);
+}
+
+.plp-filters--hidden {
+  display: none;
+}
+
+.plp-filters__btn-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff9e6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.phone.phone--force-catalog {
+  background: #fff;
+}
