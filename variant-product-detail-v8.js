@@ -92,6 +92,15 @@ const VariantProductDetailV8 = (() => {
     if (card) card.qty = safeQuantity;
   }
 
+  function rememberCardNode(cardNode, card) {
+    const key = cardKey(card);
+    if (!key) return "";
+    cardNode.dataset.cartKey = key;
+    const quantity = cartQuantities.has(key) ? cartQuantities.get(key) : card?.qty;
+    rememberCardQuantity(card, quantity);
+    return key;
+  }
+
   function cartSnapshot() {
     return [...cartProducts.entries()]
       .map(([key, product]) => ({
@@ -806,12 +815,12 @@ const VariantProductDetailV8 = (() => {
     nodes.forEach((node, index) => {
       const card = info.cards?.[index];
       if (!card) return;
-      const key = cardKey(card);
+      node.__variantCard = card;
+      const key = rememberCardNode(node, card);
       if (cartQuantities.has(key)) {
         card.qty = cartQuantities.get(key);
         setCardNodeQuantity(node, card.qty);
       }
-      node.__variantCard = card;
       node.setAttribute("role", "group");
       node.setAttribute("aria-label", `Abrir detalhes de ${card.name || "produto"}`);
       if (node.__variantDetailBound) return;
@@ -860,9 +869,17 @@ const VariantProductDetailV8 = (() => {
       if (quantifierButton) {
         const cardNode = quantifierButton.closest(".product-card");
         const card = cardNode?.__variantCard;
-        const quantity = Number(cardNode?.querySelector(".quantifier__value")?.textContent || 0);
-        if (card) {
+        const quantifier = cardNode?.querySelector(".quantifier");
+        const quantity = typeof quantifier?.__getQuantity === "function"
+          ? quantifier.__getQuantity()
+          : Number(cardNode?.querySelector(".quantifier__value")?.textContent || 0);
+        const key = cardNode?.dataset.cartKey || cardKey(card);
+        if (card && key) {
           rememberCardQuantity(card, quantity);
+        } else if (key) {
+          cartQuantities.set(key, Math.max(0, Number(quantity) || 0));
+        }
+        if (key) {
           syncCartIndicator();
         }
         studyEvent(
