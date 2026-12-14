@@ -11,6 +11,7 @@ window.VARIANT_STUDY_CONFIG = {
     },
     gama: {
       label: "Distribuidora Gama",
+      catalogPath: "../data/partners/gama/portfolio-produtos.csv",
       products: [],
     },
   },
