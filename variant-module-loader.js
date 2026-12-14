@@ -5,7 +5,7 @@
     "product-card-layout.js?v=2", "product-card-compact-config.js?v=6", "product-card-attributes.js?v=16",
     "product-card-deals.js?v=10", "product-card-pagination.js?v=1", "product-card-variant-select.js?v=1",
     "product-card-3tpm.js?v=3", "product-card-identifiers.js?v=3",
-    "product-card-shared.js?v=31", "force-partner-chrome.js?v=1", "force-partner-showcase.js?v=4",
+    "product-card-shared.js?v=32", "force-partner-chrome.js?v=1", "force-partner-showcase.js?v=4",
     "force-ped-purchase.js?v=1", "force-portfolio-tasks-i18n.js?v=6", "force-portfolio-tasks.js?v=17",
     "force-partner-runtime.js?v=6",
   ];

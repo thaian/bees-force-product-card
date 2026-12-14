@@ -144,6 +144,8 @@ const ProductCardPreview = (() => {
       qty <= 1 ? (i18n ? i18n.t("remove") : "Remove") : i18n ? i18n.t("decrease") : "Decrease",
     );
     };
+    root.__setQuantity = (next) => set(Math.max(0, Number(next) || 0));
+    root.__getQuantity = () => qty;
     set(qty);
     minusBtn.addEventListener("click", () => set(qty - 1));
     plusBtn.addEventListener("click", () => set(qty + 1));

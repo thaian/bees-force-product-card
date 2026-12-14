@@ -65,6 +65,16 @@ const VariantProductDetailV8 = (() => {
     return String(card?.catalogRow?.codigo_produto || card?.sku || card?.ean || "").trim();
   }
 
+  function setCardNodeQuantity(cardNode, quantity) {
+    const quantifier = cardNode?.querySelector(".quantifier");
+    if (typeof quantifier?.__setQuantity === "function") {
+      quantifier.__setQuantity(quantity);
+      return;
+    }
+    const value = cardNode?.querySelector(".quantifier__value");
+    if (value) value.textContent = String(quantity);
+  }
+
   function rememberCardQuantity(card, quantity) {
     const key = cardKey(card);
     if (!key) return;
@@ -120,8 +130,7 @@ const VariantProductDetailV8 = (() => {
     const card = cardNode?.__variantCard;
     if (card) {
       card.qty = safeQuantity;
-      const value = cardNode.querySelector(".quantifier__value");
-      if (value) value.textContent = String(safeQuantity);
+      setCardNodeQuantity(cardNode, safeQuantity);
     }
     if (activeCard && cardKey(activeCard) === key) {
       activeCard.qty = safeQuantity;
@@ -246,8 +255,7 @@ const VariantProductDetailV8 = (() => {
     cartProducts.clear();
     document.querySelectorAll(".product-card").forEach((node) => {
       if (node.__variantCard) node.__variantCard.qty = 0;
-      const quantityValue = node.querySelector(".quantifier__value");
-      if (quantityValue) quantityValue.textContent = "0";
+      setCardNodeQuantity(node, 0);
     });
     state = null;
     activeCard = null;
@@ -800,8 +808,7 @@ const VariantProductDetailV8 = (() => {
       const key = cardKey(card);
       if (cartQuantities.has(key)) {
         card.qty = cartQuantities.get(key);
-        const quantityValue = node.querySelector(".quantifier__value");
-        if (quantityValue) quantityValue.textContent = String(card.qty);
+        setCardNodeQuantity(node, card.qty);
       }
       node.__variantCard = card;
       node.setAttribute("role", "group");
