@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="study.css?v=4" />
+  <link rel="stylesheet" href="study.css?v=5" />
 </head>
 <body>
   <main class="study-shell">
@@ -44,8 +44,31 @@
     <section class="study-complete" id="study-complete" hidden aria-labelledby="complete-title">
       <p class="study-eyebrow">Pesquisa concluída</p>
       <h1 id="complete-title">Obrigado pela participação</h1>
-      <p class="study-copy">As interações foram registradas para esta sessão.</p>
+      <p class="study-copy" id="study-complete-copy">Antes de encerrar, responda a estas duas perguntas sobre o catálogo.</p>
       <div id="study-summary" class="study-summary" aria-label="Resultado por versão"></div>
+      <form class="study-feedback-form" id="post-study-form">
+        <fieldset class="study-feedback-form__fieldset">
+          <legend>Quais informações mais te ajudaram a encontrar os produtos que você precisou na Lista de Produtos?</legend>
+          <p class="study-feedback-form__hint">Selecione todas as opções aplicáveis.</p>
+          <div class="study-feedback-form__options">
+            <label><input type="checkbox" name="helpfulInfo" value="sku" /> <span>ID do produto (SKU)</span></label>
+            <label><input type="checkbox" name="helpfulInfo" value="ean" /> <span>EAN</span></label>
+            <label><input type="checkbox" name="helpfulInfo" value="pack" /> <span>Embalagem (pack)</span></label>
+            <label><input type="checkbox" name="helpfulInfo" value="seller" /> <span>Fornecedor</span></label>
+            <label><input type="checkbox" name="helpfulInfo" value="taskBadge" /> <span>Tag de tarefa</span></label>
+            <label><input type="checkbox" name="helpfulInfo" value="commercialDeals" /> <span>Tags comerciais</span></label>
+            <label><input type="checkbox" name="helpfulInfo" value="quantifier" /> <span>Seletor de quantidade</span></label>
+            <label><input type="checkbox" name="helpfulInfo" value="stock" /> <span>Estoque</span></label>
+            <label><input type="checkbox" name="helpfulInfo" value="lastPurchase" /> <span>Última compra</span></label>
+          </div>
+        </fieldset>
+        <label class="study-feedback-form__comment" for="post-study-comment">
+          <span>Quer deixar mais algum comentário, recomendação ou opinião sobre o que você viu?</span>
+          <textarea id="post-study-comment" name="comment" rows="5" maxlength="2000" placeholder="Escreva seu comentário"></textarea>
+        </label>
+        <p class="study-feedback-form__error" id="post-study-error" role="alert" hidden></p>
+        <button class="study-primary" type="submit">Enviar respostas</button>
+      </form>
     </section>
   </main>
   <script src="study-config.js?v=6"></script>

@@ -20,6 +20,9 @@
   const feedback = document.getElementById("study-feedback");
   const stepTask = document.getElementById("study-step-task");
   const summary = document.getElementById("study-summary");
+  const postStudyForm = document.getElementById("post-study-form");
+  const postStudyError = document.getElementById("post-study-error");
+  const completeCopy = document.getElementById("study-complete-copy");
 
   const state = {
     sessionId,
@@ -35,6 +38,7 @@
     steps: [],
     finishing: false,
   };
+  let pendingResult = null;
 
   function shuffle(items) {
     const result = [...items];
@@ -335,12 +339,35 @@
   }
 
   function finishStudy(endedAt) {
-    const result = buildResult(endedAt);
-    sendResult(result);
+    pendingResult = buildResult(endedAt);
     renderSummary();
     run.hidden = true;
     complete.hidden = false;
   }
+
+  postStudyForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const helpfulInfo = [...postStudyForm.querySelectorAll('input[name="helpfulInfo"]:checked')]
+      .map((input) => input.value);
+    if (!helpfulInfo.length) {
+      postStudyError.textContent = "Selecione pelo menos uma informação.";
+      postStudyError.hidden = false;
+      postStudyForm.querySelector('input[name="helpfulInfo"]')?.focus();
+      return;
+    }
+    const comment = postStudyForm.querySelector("#post-study-comment")?.value.trim() || "";
+    sendResult({
+      ...pendingResult,
+      postStudyFeedback: {
+        helpfulInfo,
+        comment,
+        submittedAt: new Date().toISOString(),
+      },
+    });
+    postStudyForm.hidden = true;
+    postStudyError.hidden = true;
+    if (completeCopy) completeCopy.textContent = "Suas respostas foram registradas para esta sessão.";
+  });
 
   startButton.addEventListener("click", () => {
     setFeedback();

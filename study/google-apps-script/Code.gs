@@ -53,6 +53,15 @@ const SHEETS = {
     "sentAt",
     "payload",
   ],
+  feedback: [
+    "receivedAt",
+    "sessionId",
+    "participantId",
+    "partner",
+    "submittedAt",
+    "helpfulInfo",
+    "comment",
+  ],
 };
 
 function doPost(event) {
@@ -66,6 +75,7 @@ function doPost(event) {
     appendSession(spreadsheet, result, receivedAt);
     appendSteps(spreadsheet, result, receivedAt);
     appendEvents(spreadsheet, result, receivedAt);
+    appendFeedback(spreadsheet, result, receivedAt);
 
     return jsonResponse({ ok: true, sessionId: result.sessionId });
   } catch (error) {
@@ -153,6 +163,20 @@ function appendEvents(spreadsheet, result, receivedAt) {
       ]);
     });
   });
+}
+
+function appendFeedback(spreadsheet, result, receivedAt) {
+  const sheet = getSheet(spreadsheet, "feedback", SHEETS.feedback);
+  const feedback = result.postStudyFeedback || {};
+  appendRow(sheet, [
+    receivedAt,
+    result.sessionId,
+    result.participantId || "",
+    result.partner || "",
+    feedback.submittedAt || "",
+    JSON.stringify(feedback.helpfulInfo || []),
+    feedback.comment || "",
+  ]);
 }
 
 function getSheet(spreadsheet, name, headers) {

@@ -8,6 +8,8 @@ three Google Sheets tabs:
   expected SKUs, actual SKUs, and total quantity.
 - `events`: one row per interaction, including normalized `x` and `y`
   coordinates for heatmap generation and elapsed time for timing analysis.
+- `feedback`: one row per completed session with the selected helpful
+  information and the participant's open comment.
 
 ## Setup
 
@@ -24,7 +26,7 @@ three Google Sheets tabs:
 endpoint: "https://script.google.com/macros/s/DEPLOYMENT_ID/exec",
 ```
 
-The prototype sends only after a participant completes all 4 tasks. The sheet
-does not receive partial sessions. A participant can advance after every cart
-submission; the study records whether that step passed or failed instead of
-blocking the participant.
+The prototype sends only after a participant completes all 4 tasks and submits
+the two post-test questions. The sheet does not receive partial sessions. A
+participant can advance after every cart submission; the study records whether
+that step passed or failed instead of blocking the participant.

@@ -33,8 +33,11 @@ The iframe boundary keeps the eight variants independent while allowing the stud
 6. Opening the cart reports `cart_open`; selecting `Próxima Tarefa` reports
    `cart_tap`. The shell assesses the cart, records `passed` or `failed`, and
    always loads the next version.
-7. After v4, the shell sends the completed session to the configured endpoint
-   or keeps it in browser storage when no endpoint is configured.
+7. After v4, the shell asks two post-test questions: which product
+   information helped the participant and whether they want to add a comment.
+8. After the responses are submitted, the shell sends the completed session to
+   the configured endpoint or keeps it in browser storage when no endpoint is
+   configured.
 
 ## Task-definition contract
 
@@ -53,6 +56,7 @@ step. The same set is displayed in the step header and used to assess that
 step's cart submission. Completed results use schema version 3 and store each
 step's `passed` or `failed` status, expected products, actual products, and
 quantities under `steps`.
+Post-test responses are stored under `postStudyFeedback`.
 
 ## Event contract
 
@@ -73,6 +77,6 @@ keeps those fields empty while continuing to collect actions and timing.
 
 ## Google Sheets adapter
 
-The ready-to-deploy collector is in `study/google-apps-script/Code.gs`. Set `endpoint` in `study-config.js` to its deployed Google Apps Script web-app URL. The browser sends one completed session per request; the collector writes session, step, and event rows to Google Sheets. The event rows include normalized coordinates and elapsed times for heatmap and timing analysis. Failed sends fall back to browser storage.
+The ready-to-deploy collector is in `study/google-apps-script/Code.gs`. Set `endpoint` in `study-config.js` to its deployed Google Apps Script web-app URL. The browser sends one completed session per request after the post-test responses are submitted; the collector writes session, step, event, and feedback rows to Google Sheets. The event rows include normalized coordinates and elapsed times for heatmap and timing analysis. Failed sends fall back to browser storage.
 
 No participant data is sent until the endpoint is configured and the task definition is filled.
