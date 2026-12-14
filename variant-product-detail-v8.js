@@ -84,6 +84,7 @@ const VariantProductDetailV8 = (() => {
     return [...cartProducts.entries()]
       .map(([key, product]) => ({
         ...product,
+        cartKey: key,
         sku: product.sku || key,
         quantity: cartQuantities.get(key) || 0,
       }))
@@ -106,10 +107,43 @@ const VariantProductDetailV8 = (() => {
     return cartNode;
   }
 
+  function setCartQuantity(key, quantity, client, action) {
+    const safeQuantity = Math.min(999, Math.max(0, Number(quantity) || 0));
+    const product = cartProducts.get(key);
+    if (!product) return;
+    const cartContent = cartNode?.querySelector(".variant-cart__content");
+    const previousScrollTop = cartContent?.scrollTop || 0;
+
+    cartQuantities.set(key, safeQuantity);
+    const cardNode = [...document.querySelectorAll(".product-card")]
+      .find((node) => cardKey(node.__variantCard) === key);
+    const card = cardNode?.__variantCard;
+    if (card) {
+      card.qty = safeQuantity;
+      const value = cardNode.querySelector(".quantifier__value");
+      if (value) value.textContent = String(safeQuantity);
+    }
+    if (activeCard && cardKey(activeCard) === key) {
+      activeCard.qty = safeQuantity;
+      if (state) state.quantity = safeQuantity;
+    }
+
+    syncCartIndicator();
+    renderCart();
+    const nextCartContent = cartNode?.querySelector(".variant-cart__content");
+    if (nextCartContent) nextCartContent.scrollTop = previousScrollTop;
+    studyEvent(action, "quantity_picker", {
+      ...client,
+      surface: "cart",
+      sku: key,
+      quantity: safeQuantity,
+      cartItems: cartSnapshot(),
+    });
+  }
+
   function renderCart() {
     if (!cartNode) return;
     const items = cartSnapshot();
-    const itemCount = items.reduce((total, item) => total + item.quantity, 0);
     const firstPricedItem = items.find((item) => item.total);
     const subtotal = items.reduce(
       (total, item) => total + parseMoney(item.total) * item.quantity,
@@ -117,34 +151,60 @@ const VariantProductDetailV8 = (() => {
     );
     const itemMarkup = items.length
       ? `<ul class="variant-cart__items">${items.map((item) => `
-          <li class="variant-cart__item">
-            <div class="variant-cart__item-copy">
-              <strong>${esc(item.name || "Produto")}</strong>
-              <span>SKU ${esc(item.sku)} · EAN ${esc(item.ean)}</span>
+          <li class="variant-cart__item" data-cart-key="${esc(item.cartKey)}">
+            <div class="variant-cart__item-details">
+              <div class="variant-cart__item-heading">
+                <strong>${esc(item.name || "Produto")}</strong>
+                <button type="button" class="variant-cart__remove" data-cart-action="remove" data-cart-key="${esc(item.cartKey)}" aria-label="Remover ${esc(item.name || "produto")}">
+                  <img src="icons/icon-trash.svg" width="16" height="16" alt="" aria-hidden="true" />
+                </button>
+              </div>
+              <span class="variant-cart__item-meta"><b>${esc(item.sku)}</b> · EAN ${esc(item.ean || "Não disponível")}</span>
             </div>
-            <div class="variant-cart__item-total">
-              <span>${item.quantity} ${item.quantity === 1 ? "caixa" : "caixas"}</span>
-              <strong>${money(parseMoney(item.total) * item.quantity, item.total)}</strong>
+            <div class="variant-cart__item-controls">
+              <div class="variant-cart__price-and-counter">
+                <span class="variant-cart__unit-price">${money(parseMoney(item.total), item.total)} <em>x ${item.quantity}</em></span>
+                <div class="variant-cart__counter" role="group" aria-label="Quantidade de ${esc(item.name || "produto")}">
+                  <button type="button" class="variant-cart__counter-button" data-cart-action="decrement" data-cart-key="${esc(item.cartKey)}" aria-label="${item.quantity <= 1 ? "Remover produto" : "Diminuir quantidade"}">
+                    <img src="icons/icon-minus.svg" width="12" height="12" alt="" aria-hidden="true" />
+                  </button>
+                  <output class="variant-cart__quantity" aria-live="polite">${item.quantity}</output>
+                  <button type="button" class="variant-cart__counter-button" data-cart-action="increment" data-cart-key="${esc(item.cartKey)}" aria-label="Aumentar quantidade">
+                    <img src="icons/icon-plus.svg" width="12" height="12" alt="" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+              <strong class="variant-cart__line-total">${money(parseMoney(item.total) * item.quantity, item.total)}</strong>
             </div>
           </li>
         `).join("")}</ul>`
       : `<p class="variant-cart__empty">Seu carrinho está vazio.</p>`;
     cartNode.innerHTML = `
+      <div class="variant-cart__status" aria-hidden="true"><span>9:30</span><span>100%</span></div>
+      <div class="variant-cart__offline">
+        <div class="variant-cart__offline-copy">
+          <span class="variant-cart__offline-label"><i></i>Modo offline</span>
+          <span>Última sincronização: há 2 horas</span>
+        </div>
+        <button type="button" class="variant-cart__deactivate" aria-label="Desativar modo offline">Desativar</button>
+      </div>
       <header class="variant-cart__header">
-        <button type="button" class="variant-cart__back" data-cart-action="close" aria-label="Voltar para o catálogo">‹</button>
-        <h2 id="variant-cart-title">Carrinho</h2>
+        <strong>Fazer pedido</strong>
         <button type="button" class="variant-cart__close" data-cart-action="close" aria-label="Fechar carrinho">×</button>
       </header>
       <main class="variant-cart__content">
-        <p class="variant-cart__summary">${itemCount} ${itemCount === 1 ? "item" : "itens"} no carrinho</p>
+        <div class="variant-cart__intro">
+          <button type="button" class="variant-cart__back" data-cart-action="close" aria-label="Voltar para o catálogo"><span aria-hidden="true">←</span></button>
+          <div>
+            <h2 id="variant-cart-title">Resumo do carrinho</h2>
+            <span>Nome do POC</span>
+          </div>
+        </div>
+        <div class="variant-cart__subtotal"><span>Subtotal</span><strong>${money(subtotal, firstPricedItem?.total || "")}</strong></div>
         ${itemMarkup}
       </main>
       <footer class="variant-cart__footer">
-        <div><span>Subtotal</span><strong>${money(subtotal, firstPricedItem?.total || "")}</strong></div>
-        <div class="variant-cart__footer-actions">
-          <button type="button" class="variant-cart__continue" data-cart-action="close">Continuar comprando</button>
-          <button type="button" class="variant-cart__next" data-cart-action="next">Próxima Tarefa</button>
-        </div>
+        <button type="button" class="variant-cart__next" data-cart-action="next">Próxima Tarefa</button>
       </footer>
     `;
   }
@@ -195,9 +255,24 @@ const VariantProductDetailV8 = (() => {
   }
 
   function handleCartClick(event) {
-    const action = event.target.closest("[data-cart-action]")?.dataset.cartAction;
+    const control = event.target.closest("[data-cart-action]");
+    const action = control?.dataset.cartAction;
     if (action === "close") {
       closeCart();
+      return;
+    }
+    if (action === "increment" || action === "decrement" || action === "remove") {
+      const key = control.dataset.cartKey;
+      const current = cartQuantities.get(key) || 0;
+      const next = action === "increment"
+        ? current + 1
+        : action === "remove"
+          ? 0
+          : current - 1;
+      setCartQuantity(key, next, {
+        clientX: event.clientX,
+        clientY: event.clientY,
+      }, action === "increment" ? "quantity_increment" : "quantity_decrement");
       return;
     }
     if (action === "next") {
