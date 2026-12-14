@@ -6,8 +6,8 @@
     "product-card-deals.js?v=10", "product-card-pagination.js?v=1", "product-card-variant-select.js?v=1",
     "product-card-3tpm.js?v=3", "product-card-identifiers.js?v=3",
     "product-card-shared.js?v=31", "force-partner-chrome.js?v=1", "force-partner-showcase.js?v=4",
-    "force-ped-purchase.js?v=1", "force-portfolio-tasks-i18n.js?v=6", "force-portfolio-tasks.js?v=16",
-    "force-partner-runtime.js?v=5",
+    "force-ped-purchase.js?v=1", "force-portfolio-tasks-i18n.js?v=6", "force-portfolio-tasks.js?v=17",
+    "force-partner-runtime.js?v=6",
   ];
   const LOCAL_SCRIPTS = ["variant-shell-pricing.js?v=1", "variant-shell-plp-i18n.js?v=3", "variant-shell-plp.js?v=3", "variant-shell.js?v=5"];
   const config = window.VARIANT_MODULE_CONFIG || {};

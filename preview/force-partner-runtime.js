@@ -8,7 +8,7 @@ const ForcePartnerRuntime = (() => {
   let fptInitialized = false;
 
   function previewBase() {
-    return location.protocol === "file:" ? "../preview/" : "preview/";
+    return "../preview/";
   }
 
   function rootPrefix() {
