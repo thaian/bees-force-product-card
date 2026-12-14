@@ -173,7 +173,7 @@
       row.className = "study-task__row";
       row.innerHTML = `
         <strong class="study-task__name">${escapeHtml(product.name)}</strong>
-        <span class="study-task__meta">Quantidade mínima: ${product.quantity} caixas</span>
+        <span class="study-task__meta">${product.quantity} caixas</span>
       `;
       stepTask.append(row);
     });
