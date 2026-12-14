@@ -6,6 +6,7 @@ const VariantProductDetailV8 = (() => {
   const V8_SCRIPT_URL = document.currentScript?.src || location.href;
   const V8_ASSET_ROOT = new URL("pdp-assets/", V8_SCRIPT_URL).href;
   const studyEnabled = new URLSearchParams(location.search).get("study") === "1";
+  const heatmapEnabled = new URLSearchParams(location.search).get("heatmap") === "1";
   let detailNode = null;
   let activeCard = null;
   let activeCardNode = null;
@@ -329,8 +330,8 @@ const VariantProductDetailV8 = (() => {
         action,
         target,
         surface,
-        x: extra.clientX != null && rect ? (extra.clientX - rect.left) / rect.width : null,
-        y: extra.clientY != null && rect ? (extra.clientY - rect.top) / rect.height : null,
+        x: heatmapEnabled && extra.clientX != null && rect ? (extra.clientX - rect.left) / rect.width : null,
+        y: heatmapEnabled && extra.clientY != null && rect ? (extra.clientY - rect.top) / rect.height : null,
         sku: extra.sku || activeCard?.catalogRow?.codigo_produto || activeCard?.sku || null,
         quantity: extra.quantity ?? (surface === "pdp" ? state?.quantity ?? null : null),
         cartItems: extra.cartItems || null,

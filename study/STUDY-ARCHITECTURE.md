@@ -67,6 +67,10 @@ Every event sent from a module has:
 
 The shell adds `step`, `elapsedMs`, and `receivedAt`. The completed result includes the randomized order, task SKUs, per-step duration, and the complete event stream needed to generate heat maps and action timing.
 
+Heat-map coordinates are opt-in. Set `collectHeatmap: true` in
+`study-config.js` to send normalized `x` and `y` values; the current study
+keeps those fields empty while continuing to collect actions and timing.
+
 ## Google Sheets adapter
 
 The ready-to-deploy collector is in `study/google-apps-script/Code.gs`. Set `endpoint` in `study-config.js` to its deployed Google Apps Script web-app URL. The browser sends one completed session per request; the collector writes session, step, and event rows to Google Sheets. The event rows include normalized coordinates and elapsed times for heatmap and timing analysis. Failed sends fall back to browser storage.

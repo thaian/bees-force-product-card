@@ -184,6 +184,7 @@
       partner: partnerId,
       cardLayout: "compact",
       study: "1",
+      heatmap: config.collectHeatmap === true ? "1" : "0",
       studySession: state.sessionId,
       studyStep: String(state.stepIndex + 1),
     });
@@ -277,6 +278,7 @@
       startedAt: state.startedAt,
       endedAt,
       totalDurationMs: endedAt - state.startedAt,
+      heatmapRecorded: config.collectHeatmap === true,
       taskStatusByStep: state.steps.map((step) => ({
         step: step.step,
         version: step.version,
