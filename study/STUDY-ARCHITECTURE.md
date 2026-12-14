@@ -27,10 +27,14 @@ The iframe boundary keeps the eight variants independent while allowing the stud
 1. The participant opens a distributor-specific study URL.
 2. The shell displays the task definition.
 3. Selecting `Iniciar pedido` starts the global timer and shuffles the four versions.
-4. The shell loads one version at a time with the same partner and task.
+4. The shell loads one version at a time with the same partner and that step's
+   randomized product task.
 5. The module reports pointer coordinates and named actions to the shell.
-6. Opening the cart reports `cart_open`; selecting `Próxima Tarefa` reports `cart_tap`, and the shell records the step and loads the next version.
-7. After v4, the shell sends the completed session to the configured endpoint or keeps it in browser storage when no endpoint is configured.
+6. Opening the cart reports `cart_open`; selecting `Próxima Tarefa` reports
+   `cart_tap`. The shell assesses the cart, records `passed` or `failed`, and
+   always loads the next version.
+7. After v4, the shell sends the completed session to the configured endpoint
+   or keeps it in browser storage when no endpoint is configured.
 
 ## Task-definition contract
 
@@ -44,7 +48,11 @@ The iframe boundary keeps the eight variants independent while allowing the stud
 }
 ```
 
-The study shell creates a new random set of 3 products and quantities for each step. The same set is displayed in the step header and used for that step's cart validation. Completed results use schema version 2 and store these sets under `taskProductsByStep`.
+The study shell creates a new random set of 3 products and quantities for each
+step. The same set is displayed in the step header and used to assess that
+step's cart submission. Completed results use schema version 3 and store each
+step's `passed` or `failed` status, expected products, actual products, and
+quantities under `steps`.
 
 ## Event contract
 

@@ -29,6 +29,10 @@ const SHEETS = {
     "durationMs",
     "taskProducts",
     "eventCount",
+    "status",
+    "expectedSkus",
+    "actualSkus",
+    "totalQuantity",
   ],
   events: [
     "receivedAt",
@@ -104,6 +108,7 @@ function appendSession(spreadsheet, result, receivedAt) {
 function appendSteps(spreadsheet, result, receivedAt) {
   const sheet = getSheet(spreadsheet, "steps", SHEETS.steps);
   result.steps.forEach((step) => {
+    const assessment = step.taskAssessment || {};
     appendRow(sheet, [
       receivedAt,
       result.sessionId,
@@ -114,6 +119,10 @@ function appendSteps(spreadsheet, result, receivedAt) {
       step.durationMs || "",
       JSON.stringify(step.taskProducts || []),
       Array.isArray(step.events) ? step.events.length : 0,
+      step.status || assessment.status || "",
+      JSON.stringify(assessment.expectedSkus || []),
+      JSON.stringify(assessment.actualSkus || []),
+      assessment.totalQuantity ?? "",
     ]);
   });
 }
@@ -151,6 +160,12 @@ function getSheet(spreadsheet, name, headers) {
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(headers);
     sheet.setFrozenRows(1);
+  } else if (sheet.getLastColumn() < headers.length) {
+    const currentColumnCount = sheet.getLastColumn();
+    const missingHeaders = headers.slice(currentColumnCount);
+    sheet
+      .getRange(1, currentColumnCount + 1, 1, missingHeaders.length)
+      .setValues([missingHeaders]);
   }
   return sheet;
 }

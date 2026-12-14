@@ -126,6 +126,7 @@ const VariantProductDetailV8 = (() => {
     if (activeCard && cardKey(activeCard) === key) {
       activeCard.qty = safeQuantity;
       if (state) state.quantity = safeQuantity;
+      renderAndSync();
     }
 
     syncCartIndicator();
@@ -169,7 +170,7 @@ const VariantProductDetailV8 = (() => {
                     <img src="icons/icon-minus.svg" width="12" height="12" alt="" aria-hidden="true" />
                   </button>
                   <output class="variant-cart__quantity" aria-live="polite">${item.quantity}</output>
-                  <button type="button" class="variant-cart__counter-button" data-cart-action="increment" data-cart-key="${esc(item.cartKey)}" aria-label="Aumentar quantidade">
+                  <button type="button" class="variant-cart__counter-button" data-cart-action="increment" data-cart-key="${esc(item.cartKey)}" aria-label="Aumentar quantidade"${item.quantity >= 999 ? " disabled" : ""}>
                     <img src="icons/icon-plus.svg" width="12" height="12" alt="" aria-hidden="true" />
                   </button>
                 </div>

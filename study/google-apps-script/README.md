@@ -4,7 +4,8 @@ This Google Apps Script receives one completed study session and writes it to
 three Google Sheets tabs:
 
 - `sessions`: one row per completed participant session.
-- `steps`: one row per prototype version.
+- `steps`: one row per prototype version, including `passed` or `failed`,
+  expected SKUs, actual SKUs, and total quantity.
 - `events`: one row per interaction, including normalized `x` and `y`
   coordinates for heatmap generation and elapsed time for timing analysis.
 
@@ -24,4 +25,6 @@ endpoint: "https://script.google.com/macros/s/DEPLOYMENT_ID/exec",
 ```
 
 The prototype sends only after a participant completes all 4 tasks. The sheet
-does not receive partial sessions.
+does not receive partial sessions. A participant can advance after every cart
+submission; the study records whether that step passed or failed instead of
+blocking the participant.

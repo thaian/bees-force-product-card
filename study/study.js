@@ -19,6 +19,7 @@
   const partnerLabel = document.getElementById("partner-label");
   const feedback = document.getElementById("study-feedback");
   const stepTask = document.getElementById("study-step-task");
+  const summary = document.getElementById("study-summary");
 
   const state = {
     sessionId,
@@ -213,7 +214,7 @@
     feedback.hidden = !message;
   }
 
-  function validateCart(cartItems) {
+  function assessCart(cartItems) {
     const expectedProducts = state.stepProducts[state.stepIndex] || [];
     const expected = new Map(expectedProducts.map((product) => [String(product.sku), product.quantity]));
     const actual = Array.isArray(cartItems)
@@ -226,13 +227,18 @@
       actual.every((item) => expected.get(String(item.sku)) === Number(item.quantity));
     return {
       valid,
+      status: valid ? "passed" : "failed",
       expectedSkus: [...expected.keys()],
+      expectedQuantities: Object.fromEntries(expected),
       actualSkus: actual.map((item) => String(item.sku)),
+      actualQuantities: Object.fromEntries(
+        actual.map((item) => [String(item.sku), Number(item.quantity || 0)]),
+      ),
       totalQuantity,
     };
   }
 
-  function finishStep() {
+  function finishStep(assessment) {
     if (state.finishing || state.stepIndex < 0) return;
     state.finishing = true;
     const endedAt = Date.now();
@@ -244,6 +250,8 @@
       startedAt: state.stepStartedAt,
       endedAt,
       durationMs: endedAt - state.stepStartedAt,
+      status: assessment.status,
+      taskAssessment: assessment,
       events: state.events,
     });
     window.setTimeout(() => {
@@ -269,6 +277,11 @@
       startedAt: state.startedAt,
       endedAt,
       totalDurationMs: endedAt - state.startedAt,
+      taskStatusByStep: state.steps.map((step) => ({
+        step: step.step,
+        version: step.version,
+        status: step.status,
+      })),
       steps: state.steps,
     };
   }
@@ -299,9 +312,28 @@
     }).catch(() => saveLocally(result));
   }
 
+  function renderSummary() {
+    if (!summary) return;
+    summary.replaceChildren();
+    const list = document.createElement("ul");
+    list.className = "study-summary__list";
+    state.steps.forEach((step) => {
+      const item = document.createElement("li");
+      item.className = `study-summary__item study-summary__item--${step.status}`;
+      const version = String(step.version || "").replace(/^v/i, "V");
+      item.innerHTML = `
+        <span>Teste ${escapeHtml(version)}</span>
+        <strong>${step.status === "passed" ? "Passou" : "Não passou"}</strong>
+      `;
+      list.append(item);
+    });
+    summary.append(list);
+  }
+
   function finishStudy(endedAt) {
     const result = buildResult(endedAt);
     sendResult(result);
+    renderSummary();
     run.hidden = true;
     complete.hidden = false;
   }
@@ -321,15 +353,15 @@
     if (event.source !== frame.contentWindow) return;
     if (!event.data || event.data.type !== "variant-study-event") return;
     if (event.data.action === "cart_tap") {
-      const validation = validateCart(event.data.cartItems);
-      recordEvent({ ...event.data, taskValidation: validation });
-      if (!validation.valid) {
-        setFeedback("Adicione 10 caixas usando os 3 produtos indicados para continuar.");
-        return;
-      }
+      const assessment = assessCart(event.data.cartItems);
+      recordEvent({
+        ...event.data,
+        taskValidation: assessment,
+        taskAssessment: assessment,
+      });
       frame.contentWindow?.postMessage({ type: "variant-study-task-accepted" }, "*");
       setFeedback();
-      finishStep();
+      finishStep(assessment);
       return;
     }
     recordEvent(event.data);

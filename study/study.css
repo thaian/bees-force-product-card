@@ -161,6 +161,41 @@ h1 {
   line-height: 1.4;
 }
 
+.study-summary {
+  margin-top: 24px;
+}
+
+.study-summary__list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.study-summary__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  border: 1px solid #d6d6d6;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.study-summary__item strong {
+  font-weight: 600;
+}
+
+.study-summary__item--passed strong {
+  color: #167447;
+}
+
+.study-summary__item--failed strong {
+  color: #b42318;
+}
+
 #prototype-frame {
   display: block;
   width: 100%;
