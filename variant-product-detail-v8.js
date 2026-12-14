@@ -901,7 +901,7 @@ const VariantProductDetailV8 = (() => {
       const initialCount = Number(cart.querySelector(".force-top-nav__badge")?.textContent?.trim() || 0);
       cart.setAttribute("aria-label", `Abrir carrinho com ${initialCount} ${initialCount === 1 ? "item" : "itens"}`);
       cart.removeAttribute("aria-hidden");
-      if (studyEnabled) syncCartIndicator();
+      syncCartIndicator();
     }
     phone?.addEventListener("pointerdown", (event) => {
       const target = event.target.closest("[data-action], .product-card, .force-search, .force-top-nav__cart");

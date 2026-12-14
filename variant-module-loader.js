@@ -49,7 +49,7 @@
     try {
       for (const file of PREVIEW_SCRIPTS) await loadScript(`../preview/${file}`);
       setFixedConfiguration();
-      await loadScript("../variant-product-detail-v8.js?v=9");
+      await loadScript("../variant-product-detail-v8.js?v=10");
       VariantProductDetailV8.install();
       for (const file of LOCAL_SCRIPTS) await loadScript(file);
       openCatalogWhenReady();
