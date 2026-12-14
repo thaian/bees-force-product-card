@@ -644,6 +644,23 @@ const VariantProductDetailV8 = (() => {
     syncCartIndicator();
   }
 
+  function syncCardNodeQuantity(cardNode) {
+    const card = cardNode?.__variantCard;
+    const quantifier = cardNode?.querySelector(".quantifier");
+    const quantity = typeof quantifier?.__getQuantity === "function"
+      ? quantifier.__getQuantity()
+      : Number(cardNode?.querySelector(".quantifier__value")?.textContent || 0);
+    const key = cardNode?.dataset.cartKey || cardKey(card);
+    if (!key) return quantity;
+    if (card) {
+      rememberCardQuantity(card, quantity);
+    } else {
+      cartQuantities.set(key, Math.max(0, Number(quantity) || 0));
+    }
+    syncCartIndicator();
+    return quantity;
+  }
+
   function renderAndSync() {
     const previousContent = detailNode?.querySelector(".v8-pdp-content");
     const previousScrollTop = previousContent?.scrollTop || 0;
@@ -825,6 +842,19 @@ const VariantProductDetailV8 = (() => {
       node.setAttribute("aria-label", `Abrir detalhes de ${card.name || "produto"}`);
       if (node.__variantDetailBound) return;
       node.__variantDetailBound = true;
+      node.querySelectorAll(".quantifier__btn").forEach((button) => {
+        button.addEventListener("click", (event) => {
+          const client = { clientX: event.clientX, clientY: event.clientY };
+          window.queueMicrotask(() => {
+            const quantity = syncCardNodeQuantity(node);
+            studyEvent(
+              button.matches('[data-action="plus"]') ? "quantity_increment" : "quantity_decrement",
+              "quantity_picker",
+              { ...client, quantity, surface: "plp" },
+            );
+          });
+        });
+      });
       const detailTrigger = document.createElement("button");
       detailTrigger.type = "button";
       detailTrigger.className = "product-card__detail-trigger";
@@ -867,26 +897,6 @@ const VariantProductDetailV8 = (() => {
     mount?.addEventListener("click", (event) => {
       const quantifierButton = event.target.closest(".quantifier__btn");
       if (quantifierButton) {
-        const cardNode = quantifierButton.closest(".product-card");
-        const card = cardNode?.__variantCard;
-        const quantifier = cardNode?.querySelector(".quantifier");
-        const quantity = typeof quantifier?.__getQuantity === "function"
-          ? quantifier.__getQuantity()
-          : Number(cardNode?.querySelector(".quantifier__value")?.textContent || 0);
-        const key = cardNode?.dataset.cartKey || cardKey(card);
-        if (card && key) {
-          rememberCardQuantity(card, quantity);
-        } else if (key) {
-          cartQuantities.set(key, Math.max(0, Number(quantity) || 0));
-        }
-        if (key) {
-          syncCartIndicator();
-        }
-        studyEvent(
-          quantifierButton.matches('[data-action="plus"]') ? "quantity_increment" : "quantity_decrement",
-          "quantity_picker",
-          { clientX: event.clientX, clientY: event.clientY, quantity, surface: "plp" },
-        );
         return;
       }
       const cardNode = event.target.closest(".product-card");
